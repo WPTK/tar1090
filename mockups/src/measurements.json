@@ -1,0 +1,139 @@
+{
+ "01": {
+  "desk": {
+   "nodes": 1136,
+   "map": 62,
+   "controls": 34,
+   "rows": 29,
+   "sel_map": 62,
+   "sel_fields": 10,
+   "sel_nodes": 1155
+  },
+  "ph": {
+   "nodes": 849,
+   "map": 57,
+   "controls": 20,
+   "sel_map": 29,
+   "sel_fields": 5,
+   "sel_nodes": 868
+  },
+  "phh": {
+   "nodes": 902,
+   "map": 40,
+   "controls": 24,
+   "sel_map": 44,
+   "sel_fields": 5,
+   "sel_nodes": 921
+  },
+  "glob_nodes": 1065,
+  "gz": {
+   "concept_js": 3570,
+   "concept_css": 2043,
+   "ui_css_total": 7908,
+   "ui_js_total": 42660
+  }
+ },
+ "02": {
+  "desk": {
+   "nodes": 1078,
+   "map": 93,
+   "controls": 22,
+   "rows": 34,
+   "sel_map": 77,
+   "sel_fields": 11,
+   "sel_nodes": 1481
+  },
+  "ph": {
+   "nodes": 1085,
+   "map": 60,
+   "controls": 18,
+   "sel_map": 34,
+   "sel_fields": 6,
+   "sel_nodes": 1104
+  },
+  "phh": {
+   "nodes": 1358,
+   "map": 42,
+   "controls": 25,
+   "sel_map": 46,
+   "sel_fields": 6,
+   "sel_nodes": 1377
+  },
+  "glob_nodes": 1395,
+  "gz": {
+   "concept_js": 4850,
+   "concept_css": 2722,
+   "ui_css_total": 8464,
+   "ui_js_total": 43845
+  }
+ },
+ "03": {
+  "desk": {
+   "nodes": 1109,
+   "map": 53,
+   "controls": 34,
+   "rows": 33,
+   "sel_map": 54,
+   "sel_fields": 27,
+   "sel_nodes": 1503
+  },
+  "ph": {
+   "nodes": 1057,
+   "map": 50,
+   "controls": 16,
+   "sel_map": 54,
+   "sel_fields": 6,
+   "sel_nodes": 1057
+  },
+  "phh": {
+   "nodes": 1057,
+   "map": 50,
+   "controls": 16,
+   "sel_map": 54,
+   "sel_fields": 6,
+   "sel_nodes": 1057
+  },
+  "glob_nodes": 1410,
+  "gz": {
+   "concept_js": 12659,
+   "concept_css": 3762,
+   "ui_css_total": 9172,
+   "ui_js_total": 51196
+  }
+ },
+ "core": {
+  "core-ui.js": 24000,
+  "core-app.js": 16116,
+  "core-map.js": 14069,
+  "core-sim.js": 17130,
+  "core.css": 6389,
+  "geo.json": 76099,
+  "shapes.json": 9945
+ },
+ "today": {
+  "commit": "dee77cd",
+  "desk": {
+   "nodes": 1610,
+   "map": 72,
+   "rows": 34,
+   "sel_map": 58,
+   "sel_fields": 18
+  },
+  "ph": {
+   "nodes": 1115,
+   "map": 93,
+   "sel_map": 74
+  },
+  "phh": {
+   "map": 93,
+   "sel_map": 69
+  },
+  "gz": {
+   "total": 607833,
+   "jquery_ui_js": 126241,
+   "jquery_ui_css": 8636,
+   "touch_punch": 1253
+  }
+ },
+ "about": "Headless Chromium, 1440x900, 390x844 and 844x390. nodes: elements without the test bar. map: percent of a 12 px grid where a tap reaches the map. rows: whole table rows visible. sel_*: one aircraft selected. sel_fields: distinct telemetry values visible. gz: gzip -9 bytes."
+}
