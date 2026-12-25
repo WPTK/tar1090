@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>tar1090 design review: three concepts</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Gallery and comparison of three self-contained tar1090 redesign mock-ups. Simulated traffic, no network requests.">
+<link rel="icon" href="data:,">
+<style>
+:root { color-scheme: light dark; --bg: #ffffff; --bg2: #f1f4f5; --fg: #172126; --fg2: #4a5860; --line: #d2d9dc; --line2: #75848c; --acc: #00596b; --on-acc: #ffffff; --focus: #0b57d0; --sel: #e4f1f3;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace; }
+@media (prefers-color-scheme: dark) { :root { --bg: #161e23; --bg2: #1e282e; --fg: #e6edf0; --fg2: #a9b7be; --line: #33414a; --line2: #72848e; --acc: #83ccda; --on-acc: #071a1f; --focus: #ffd24a; --sel: #1f343b; } }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 1rem/1.55 var(--sans); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+main { max-width: 1240px; margin: 0 auto; padding: 40px max(24px, env(safe-area-inset-right)) max(56px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left)); }
+h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 12px; text-wrap: balance; }
+h2 { font-size: 1.25rem; line-height: 1.3; margin: 0 0 4px; }
+p { margin: 0 0 12px; max-width: 72ch; }
+.lead { color: var(--fg2); }
+.c { border-top: 1px solid var(--line); padding: 32px 0; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 8px 32px; align-items: start; }
+.shots { display: flex; gap: 16px; align-items: flex-start; }
+.shots img { display: block; height: auto; border: 1px solid var(--line2); background: var(--bg2); }
+.shots .d { width: calc(100% - 16px - 22.4%); }
+.shots .p { width: 22.4%; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+.links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--line2); border-radius: 4px; color: var(--fg); text-decoration: none; font-weight: 600; font-size: .9375rem; }
+.links a.go { background: var(--acc); border-color: var(--acc); color: var(--on-acc); }
+.links a:hover { text-decoration: underline; }
+a { color: var(--acc); } a:focus-visible, .tw:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.sec h2 { margin-bottom: 12px; }
+.sec { border-top: 1px solid var(--line); padding: 32px 0 8px; }
+.tw { overflow-x: auto; margin: 16px 0; border: 1px solid var(--line); }
+table { border-collapse: collapse; width: 100%; min-width: 860px; font-size: .9375rem; line-height: 1.4; }
+caption { text-align: left; padding: 10px 12px; color: var(--fg2); }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-top: 1px solid var(--line); width: 20%; }
+thead th { background: var(--bg2); } tbody th { font-weight: 600; background: var(--bg); position: sticky; left: 0; }
+td.n { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: .875rem; }
+ol, ul.t { max-width: 76ch; padding-left: 1.4em; margin: 0 0 12px; } li { margin: 0 0 8px; }
+code, kbd { font-family: var(--mono); font-size: .9em; background: var(--bg2); padding: 1px 5px; border-radius: 2px; }
+.docs a { display: inline-flex; align-items: center; min-height: 44px; } .docs li { margin: 0; }
+@media (max-width: 900px) { .c { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { main { padding-top: max(24px, env(safe-area-inset-top)); } h1 { font-size: 1.5rem; } tbody th { min-width: 118px; } }
+</style>
+</head>
+<body>
+<main>
+<h1>tar1090 design review: three concepts</h1>
+<p>Three working mock-ups of the same feature set, from a tidy-up to a different way of working. Each page is one file with a live map, simulated traffic and no network requests. They open straight from disk.</p>
+<p class="lead">All traffic is invented, including KLT482 on squawk 7700. The site is a made-up feeder near San Francisco.</p>
+
+<section class="c" aria-labelledby="h1a">
+<div class="shots"><img class="d" src="{{01-desk}}" width="1440" height="900" alt="Concept 01 on a desktop: toolbar on top, map on the left, inspector and aircraft table in a sidebar on the right."><img class="p" src="{{01-phone}}" width="585" height="1266" alt="Concept 01 on a phone: search and filter chips on top, map in the middle, inspector in a bottom sheet."></div>
+<div><h2 id="h1a">01 Mild: surgical modernization</h2>
+<p>The page regular users already know, with working phone layouts. The single-letter buttons get words. Filters, layers and the table share one sidebar.</p>
+<p>Best for a daily-driver fork with the least to relearn.</p>
+<ul class="links"><li><a class="go" href="01-mild-surgical-modernization.html">Open 01</a></li><li><a href="01-mild-surgical-modernization.html?profile=global">4,800 aircraft<span class="vh"> in 01</span></a></li></ul></div>
+</section>
+
+<section class="c" aria-labelledby="h2a">
+<div class="shots"><img class="d" src="{{02-desk}}" width="1440" height="900" alt="Concept 02 on a desktop: full-screen map with a floating search bar, an aircraft card on the left and a column of map controls on the right."><img class="p" src="{{02-phone}}" width="585" height="1266" alt="Concept 02 on a phone: full-screen map, floating search, control column on the right and a three-stop bottom sheet."></div>
+<div><h2 id="h2a">02 Medium: spatial HUD</h2>
+<p>The map fills the window and everything else floats at its edges. The table is a drawer you open when you want it. The phone version uses one sheet with three stops.</p>
+<p>Best for phones, tablets and wall screens.</p>
+<ul class="links"><li><a class="go" href="02-medium-spatial-hud.html">Open 02</a></li><li><a href="02-medium-spatial-hud.html?profile=global">4,800 aircraft<span class="vh"> in 02</span></a></li></ul></div>
+</section>
+
+<section class="c" aria-labelledby="h3a">
+<div class="shots"><img class="d" src="{{03-desk}}" width="1440" height="900" alt="Concept 03 on a desktop: dark scope with three-line data blocks, a range plot, an altitude profile under the map and a telemetry dock on the right."><img class="p" src="{{03-phone}}" width="585" height="1266" alt="Concept 03 on a phone: map with data blocks, one aircraft card and a command bar along the bottom."></div>
+<div><h2 id="h3a">03 Wild: ATC telemetry command</h2>
+<p>A scope for people who read telemetry. Data blocks with leader lines, an altitude profile you can drag to filter, split scopes for several aircraft, and a command box that takes typed filters.</p>
+<p>Best for a second monitor and for heavy filtering.</p>
+<ul class="links"><li><a class="go" href="03-wild-atc-telemetry-command.html">Open 03</a></li><li><a href="03-wild-atc-telemetry-command.html?profile=global">4,800 aircraft<span class="vh"> in 03</span></a></li></ul></div>
+</section>
+
+<section class="sec" aria-labelledby="cmp">
+<h2 id="cmp">Comparison</h2>
+<div class="tw" role="region" aria-labelledby="cmp" tabindex="0">
+<table>
+<caption>Numbers were measured with headless Chromium. "Today" is the unmodified page at 3.14.1828 with 45 aircraft.</caption>
+<thead><tr><th scope="col">Criterion</th><th scope="col">Today</th><th scope="col">01 Mild</th><th scope="col">02 Medium</th><th scope="col">03 Wild</th></tr></thead>
+<tbody>
+<tr><th scope="row">Learning curve</th><td>Letter buttons; the meaning is in a hover title</td><td>Low. Same places, same keys, words on the buttons</td><td>Medium. Controls move to the map edges and the table is behind a button</td><td>High for newcomers. Same keys, plus data blocks and typed commands</td></tr>
+<tr><th scope="row">DOM elements, 45 aircraft</th>{{row:nodes}}</tr>
+<tr><th scope="row">DOM elements, 4,800 aircraft</th><td>Not measured. The table stops at 80 rows</td>{{row:glob}}</tr>
+<tr><th scope="row">Map left uncovered, 1440x900</th>{{row:map}}</tr>
+<tr><th scope="row">Desktop density</th>{{row:dens}}</tr>
+<tr><th scope="row">Phone 390x844, one aircraft selected</th><td>74% map. No altitude or speed visible until you scroll the panel</td>{{row:phone}}</tr>
+<tr><th scope="row">Phone 844x390</th><td>Desktop layout. The button column runs off the bottom</td><td>Side sheet with table and inspector</td><td>Side sheet; controls stay on the map</td><td>One card and a bottom command bar</td></tr>
+<tr><th scope="row">One-hand reach</th><td>Buttons at top right</td><td>Fair. Zoom and filters sit in the upper half</td><td>Good. Controls and sheet are in the lower half</td><td>Best. Every command is in the bottom bar</td></tr>
+<tr><th scope="row">Pi payload, gzipped</th><td class="n">607,833 B</td>{{row:pay}}</tr>
+<tr><th scope="row">Implementation effort</th><td>None</td><td>Smallest. Migration PRs 1 to 3 and part of 4</td><td>Middle. PRs 1 to 4, plus moving every panel</td><td>Largest. PRs 1 to 4, plus profile, palette, data blocks and split scopes</td></tr>
+</tbody></table></div>
+<ul class="t">
+<li><strong>Map left uncovered</strong> is the share of the window where a tap reaches the map: nothing selected, then one aircraft selected. The table drawer in 02 is closed.</li>
+<li><strong>Payload</strong> is an estimate. It takes today's total, removes jQuery UI, its CSS and touch-punch ({{rm}} B), and adds the mock-up's interface code ({{add}} B) on top of all of today's application code. Removing old interface code would lower it. The mock-up files themselves are larger because each carries its own map, traffic simulator and coastline data.</li>
+</ul>
+</section>
+
+<section class="sec" aria-labelledby="rec">
+<h2 id="rec">Recommendation</h2>
+<p>Build 01 first. All three concepts share the same core: tokens, sheet, virtual table, filters, share link and feed state. 01 ships that core with the least change to habits.</p>
+<p>Then add 02 as a layout setting, because it adds only {{only02}} B of code of its own. Take the altitude profile and the command box from 03 as optional panels; they are the two parts that do something tar1090 cannot do today.</p>
+</section>
+
+<section class="sec" aria-labelledby="try">
+<h2 id="try">What to try</h2>
+<ol>
+<li>Use the <strong>Preview &amp; Test</strong> bar at the bottom of each page. <code>Mobile 390px</code> and <code>Mobile Horizontal 844x390</code> open a phone frame with simulated safe areas.</li>
+<li>Tap KLT482, the aircraft on 7700. Open all telemetry, then follow and isolate it.</li>
+<li>Press <kbd>M</kbd> and pick two or three aircraft to compare them.</li>
+<li>Turn on <code>Simulate Stale Feed</code> and watch the counter. At 60 seconds it becomes <code>FEED OFFLINE</code>.</li>
+<li>Turn on <code>Simulate Tile Offline</code>, <code>Data Saver</code> and <code>Colorblind Alt Ramp</code>.</li>
+<li>Set a few filters, use <code>Copy Share Link</code>, and open the link in a new tab.</li>
+<li>In 03, press <kbd>Ctrl</kbd> <kbd>K</kbd> and type <code>alt 100-240</code> or <code>src mlat,uat</code>.</li>
+</ol>
+</section>
+
+<section class="sec docs" aria-labelledby="docs">
+<h2 id="docs">Documents</h2>
+<ul class="t">
+<li><a href="../docs/design-review/01-audit-and-parity-matrix.md">01 Audit and parity matrix</a>: what tar1090 does today and where each control goes.</li>
+<li><a href="../docs/design-review/02-ux-research-and-architecture.md">02 UX research and architecture</a>: rules, state order, accessibility and design tokens.</li>
+<li><a href="../docs/design-review/03-migration-plan.md">03 Migration plan</a>: four pull requests, size limits and performance plan.</li>
+</ul>
+</section>
+</main>
+</body>
+</html>
